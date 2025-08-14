@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Majalah Sosiologi Kelas 12 - Perubahan Sosial & Globalisasi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .magazine-page {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .flip-animation {
+            animation: flipIn 0.8s ease-in-out;
+        }
+        
+        @keyframes flipIn {
+            0% { transform: rotateY(-90deg); opacity: 0; }
+            100% { transform: rotateY(0); opacity: 1; }
+        }
+        
+        .bounce-in {
+            animation: bounceIn 1s ease-out;
+        }
+        
+        @keyframes bounceIn {
+            0% { transform: scale(0.3); opacity: 0; }
+            50% { transform: scale(1.05); }
+            70% { transform: scale(0.9); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        
+        .slide-up {
+            animation: slideUp 0.6s ease-out forwards;
+        }
+        
+        @keyframes slideUp {
+            0% { transform: translateY(50px); opacity: 0; }
+            100% { transform: translateY(0); opacity: 1; }
+        }
+        
+        .pulse-glow {
+            animation: pulseGlow 2s infinite;
+        }
+        
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 20px rgba(59, 130, 246, 0.5); }
+            50% { box-shadow: 0 0 30px rgba(59, 130, 246, 0.8); }
+        }
+        
+        .quiz-option:hover {
+            transform: translateX(10px);
+            transition: all 0.3s ease;
+        }
+        
+        .correct-answer {
+            background: linear-gradient(45deg, #10b981, #34d399);
+            animation: correctPulse 0.5s ease-in-out;
+        }
+        
+        .wrong-answer {
+            background: linear-gradient(45deg, #ef4444, #f87171);
+            animation: shake 0.5s ease-in-out;
+        }
+        
+        @keyframes correctPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+        
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+    <nav class="bg-white shadow-lg fixed top-0 w-full z-50">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center">
+                        <span class="text-white font-bold text-lg">📚</span>
+                    </div>
+                    <h1 class="text-2xl font-bold text-gray-800">Majalah Sosiologi</h1>
+                </div>
+                
+                <div class="flex space-x-2">
+                    <button onclick="exportToPDF()" class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg transition-all duration-300 flex items-center space-x-2">
+                        <span>📄</span>
+                        <span>PDF</span>
+                    </button>
+                    <button onclick="exportToPPT()" class="bg-orange-500 hover:bg-orange-600 text-white px-4 py-2 rounded-lg transition-all duration-300 flex items-center space-x-2">
+                        <span>📊</span>
+                        <span>PPT</span>
+                    </button>
+                    <button onclick="exportToDOC()" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg transition-all duration-300 flex items-center space-x-2">
+                        <span>📝</span>
+                        <span>DOC</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="pt-20">
+        <section id="cover" class="magazine-page flex items-center justify-center">
+            <div class="text-center text-white bounce-in">
+                <div class="floating mb-8">
+                    <div class="w-32 h-32 mx-auto bg-white bg-opacity-20 rounded-full flex items-center justify-center text-6xl">
+                        🌍
+                    </div>
+                </div>
+                <h1 class="text-6xl font-bold mb-4">SOSIOLOGI</h1>
+                <h2 class="text-3xl font-semibold mb-6">Kelas 12</h2>
+                <p class="text-xl mb-8">Perubahan Sosial, Globalisasi & Ketimpangan Sosial</p>
+                <button onclick="nextPage()" class="bg-white text-purple-600 px-8 py-3 rounded-full font-semibold text-lg hover:bg-gray-100 transition-all duration-300 pulse-glow">
+                    Mulai Belajar 🚀
+                </button>
+            </div>
+        </section>
+
+        <section id="toc" class="min-h-screen bg-white p-8 hidden">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-4xl font-bold text-center mb-12 text-gray-800">📋 Daftar Isi</h2>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="bg-gradient-to-br from-blue-50 to-blue-100 p-6 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer" onclick="goToSection('perubahan-sosial')">
+                        <div class="text-4xl mb-4">🔄</div>
+                        <h3 class="text-xl font-semibold mb-2">Bab 1: Perubahan Sosial</h3>
+                        <p class="text-gray-600">Memahami dinamika perubahan dalam masyarakat</p>
+                    </div>
+                    
+                    <div class="bg-gradient-to-br from-green-50 to-green-100 p-6 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer" onclick="goToSection('globalisasi')">
+                        <div class="text-4xl mb-4">🌐</div>
+                        <h3 class="text-xl font-semibold mb-2">Bab 2: Globalisasi</h3>
+                        <p class="text-gray-600">Dampak globalisasi terhadap kehidupan sosial</p>
+                    </div>
+                    
+                    <div class="bg-gradient-to-br from-red-50 to-red-100 p-6 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer" onclick="goToSection('ketimpangan')">
+                        <div class="text-4xl mb-4">⚖️</div>
+                        <h3 class="text-xl font-semibold mb-2">Bab 3: Ketimpangan Sosial</h3>
+                        <p class="text-gray-600">Analisis kesenjangan dalam masyarakat</p>
+                    </div>
+                    
+                    <div class="bg-gradient-to-br from-yellow-50 to-yellow-100 p-6 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer" onclick="goToSection('kearifan-lokal')">
+                        <div class="text-4xl mb-4">🏛️</div>
+                        <h3 class="text-xl font-semibold mb-2">Bab 4: Kearifan Lokal</h3>
+                        <p class="text-gray-600">Pelestarian nilai-nilai budaya tradisional</p>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-12">
+                    <button onclick="goToSection('quiz')" class="bg-gradient-to-r from-purple-500 to-pink-500 text-white px-8 py-3 rounded-full font-semibold text-lg hover:from-purple-600 hover:to-pink-600 transition-all duration-300">
+                        🧠 Latihan Soal
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section id="perubahan-sosial" class="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 p-8 hidden">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-12">
+                    <div class="text-6xl mb-4 floating">🔄</div>
+                    <h2 class="text-4xl font-bold text-gray-800 mb-4">Perubahan Sosial</h2>
+                    <p class="text-xl text-gray-600">Memahami dinamika perubahan dalam masyarakat</p>
+                </div>
+
+                <div class="grid lg:grid-cols-2 gap-8 mb-12">
+                    <div class="bg-white p-8 rounded-xl shadow-lg slide-up">
+                        <h3 class="text-2xl font-semibold mb-6 text-blue-600">📖 Definisi</h3>
+                        <p class="text-gray-700 leading-relaxed mb-4">
+                            Perubahan sosial adalah transformasi yang terjadi dalam struktur dan fungsi sistem sosial masyarakat. 
+                            Perubahan ini meliputi nilai, norma, pola perilaku, dan institusi sosial.
+                        </p>
+                        <div class="bg-blue-50 p-4 rounded-lg">
+                            <h4 class="font-semibold text-blue-800 mb-2">Ciri-ciri Perubahan Sosial:</h4>
+                            <ul class="list-disc list-inside text-blue-700 space-y-1">
+                                <li>Terjadi secara terus-menerus</li>
+                                <li>Memiliki pola tertentu</li>
+                                <li>Bersifat universal</li>
+                                <li>Menimbulkan dampak berantai</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-8 rounded-xl shadow-lg slide-up">
+                        <h3 class="text-2xl font-semibold mb-6 text-green-600">🎯 Faktor Penyebab</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-start space-x-3">
+                                <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center text-green-600 font-bold">1</div>
+                                <div>
+                                    <h4 class="font-semibold">Faktor Internal</h4>
+                                    <p class="text-gray-600 text-sm">Pertumbuhan penduduk, konflik sosial, revolusi</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center text-green-600 font-bold">2</div>
+                                <div>
+                                    <h4 class="font-semibold">Faktor Eksternal</h4>
+                                    <p class="text-gray-600 text-sm">Pengaruh budaya lain, bencana alam, perang</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-8 rounded-xl shadow-lg mb-8">
+                    <h3 class="text-2xl font-semibold mb-6 text-center">🎬 Simulasi Perubahan Sosial</h3>
+                    <div class="flex justify-center mb-6">
+                        <button onclick="startSocialChangeAnimation()" class="bg-blue-500 hover:bg-blue-600 text-white px-6 py-3 rounded-lg transition-all duration-300">
+                            ▶️ Mulai Animasi
+                        </button>
+                    </div>
+                    <div id="social-change-animation" class="h-64 bg-gray-100 rounded-lg flex items-center justify-center">
+                        <p class="text-gray-500">Klik tombol untuk melihat simulasi perubahan sosial</p>
+                    </div>
+                </div>
+
+                <div class="text-center">
+                    <button onclick="goToSection('globalisasi')" class="bg-gradient-to-r from-blue-500 to-indigo-600 text-white px-8 py-3 rounded-full font-semibold hover:from-blue-600 hover:to-indigo-700 transition-all duration-300">
+                        Lanjut ke Globalisasi →
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section id="globalisasi" class="min-h-screen bg-gradient-to-br from-green-50 to-teal-100 p-8 hidden">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-12">
+                    <div class="text-6xl mb-4 floating">🌐</div>
+                    <h2 class="text-4xl font-bold text-gray-800 mb-4">Globalisasi</h2>
+                    <p class="text-xl text-gray-600">Dampak globalisasi terhadap kehidupan sosial</p>
+                </div>
+
+                <div class="grid lg:grid-cols-3 gap-6 mb-12">
+                    <div class="bg-white p-6 rounded-xl shadow-lg slide-up">
+                        <div class="text-3xl mb-4">💼</div>
+                        <h3 class="text-xl font-semibold mb-3 text-green-600">Ekonomi</h3>
+                        <ul class="text-gray-700 space-y-2 text-sm">
+                            <li>• Perdagangan bebas</li>
+                            <li>• Investasi asing</li>
+                            <li>• Pasar global</li>
+                            <li>• Mata uang internasional</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-xl shadow-lg slide-up">
+                        <div class="text-3xl mb-4">🎭</div>
+                        <h3 class="text-xl font-semibold mb-3 text-green-600">Budaya</h3>
+                        <ul class="text-gray-700 space-y-2 text-sm">
+                            <li>• Pertukaran budaya</li>
+                            <li>• Media massa global</li>
+                            <li>• Bahasa internasional</li>
+                            <li>• Gaya hidup modern</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-xl shadow-lg slide-up">
+                        <div class="text-3xl mb-4">💻</div>
+                        <h3 class="text-xl font-semibold mb-3 text-green-600">Teknologi</h3>
+                        <ul class="text-gray-700 space-y-2 text-sm">
+                            <li>• Internet dan media sosial</li>
+                            <li>• Transportasi cepat</li>
+                            <li>• Komunikasi instan</li>
+                            <li>• Inovasi teknologi</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="bg-white p-8 rounded-xl shadow-lg mb-8">
+                    <h3 class="text-2xl font-semibold mb-6 text-center">🌍 Dampak Globalisasi</h3>
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div>
+                            <h4 class="text-lg font-semibold text-green-600 mb-4">✅ Dampak Positif</h4>
+                            <ul class="space-y-2 text-gray-700">
+                                <li class="flex items-center space-x-2">
+                                    <span class="w-2 h-2 bg-green-500 rounded-full"></span>
+                                    <span>Kemudahan akses informasi</span>
+                                </li>
+                                <li class="flex items-center space-x-2">
+                                    <span class="w-2 h-2 bg-green-500 rounded-full"></span>
+                                    <span>Peningkatan ekonomi</span>
+                                </li>
+                                <li class="flex items-center space-x-2">
+                                    <span class="w-2 h-2 bg-green-500 rounded-full"></span>
+                                    <span>Pertukaran budaya</span>
+                                </li>
+                                <li class="flex items-center space-x-2">
+                                    <span class="w-2 h-2 bg-green-500 rounded-full"></span>
+                                    <span>Kemajuan teknologi</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="text-lg font-semibold text-red-600 mb-4">❌ Dampak Negatif</h4>
+                            <ul class="space-y-2 text-gray-700">
+                                <li class="flex items-center space-x-2">
+                                    <span class="w-2 h-2 bg-red-500 rounded-full"></span>
+                                    <span>Hilangnya budaya lokal</span>
+                                </li>
+                                <li class="flex items-center space-x-2">
+                                    <span class="w-2 h-2 bg-red-500 rounded-full"></span>
+                                    <span>Ketimpangan ekonomi</span>
+                                </li>
+                                <li class="flex items-center space-x-2">
+                                    <span class="w-2 h-2 bg-red-500 rounded-full"></span>
+                                    <span>Westernisasi</span>
+                                </li>
+                                <li class="flex items-center space-x-2">
+                                    <span class="w-2 h-2 bg-red-500 rounded-full"></span>
+                                    <span>Konsumerisme</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center">
+                    <button onclick="goToSection('ketimpangan')" class="bg-gradient-to-r from-green-500 to-teal-600 text-white px-8 py-3 rounded-full font-semibold hover:from-green-600 hover:to-teal-700 transition-all duration-300">
+                        Lanjut ke Ketimpangan Sosial →
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section id="ketimpangan" class="min-h-screen bg-gradient-to-br from-red-50 to-pink-100 p-8 hidden">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-12">
+                    <div class="text-6xl mb-4 floating">⚖️</div>
+                    <h2 class="text-4xl font-bold text-gray-800 mb-4">Ketimpangan Sosial</h2>
+                    <p class="text-xl text-gray-600">Analisis kesenjangan dalam masyarakat</p>
+                </div>
+
+                <div class="bg-white p-8 rounded-xl shadow-lg mb-8">
+                    <h3 class="text-2xl font-semibold mb-6 text-red-600">📊 Bentuk-bentuk Ketimpangan</h3>
+                    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div class="text-center p-4 bg-red-50 rounded-lg">
+                            <div class="text-3xl mb-2">💰</div>
+                            <h4 class="font-semibold">Ekonomi</h4>
+                            <p class="text-sm text-gray-600">Perbedaan pendapatan dan kekayaan</p>
+                        </div>
+                        <div class="text-center p-4 bg-red-50 rounded-lg">
+                            <div class="text-3xl mb-2">🎓</div>
+                            <h4 class="font-semibold">Pendidikan</h4>
+                            <p class="text-sm text-gray-600">Akses dan kualitas pendidikan</p>
+                        </div>
+                        <div class="text-center p-4 bg-red-50 rounded-lg">
+                            <div class="text-3xl mb-2">🏥</div>
+                            <h4 class="font-semibold">Kesehatan</h4>
+                            <p class="text-sm text-gray-600">Layanan dan fasilitas kesehatan</p>
+                        </div>
+                        <div class="text-center p-4 bg-red-50 rounded-lg">
+                            <div class="text-3xl mb-2">👥</div>
+                            <h4 class="font-semibold">Sosial</h4>
+                            <p class="text-sm text-gray-600">Status dan prestise sosial</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-8 rounded-xl shadow-lg mb-8">
+                    <h3 class="text-2xl font-semibold mb-6 text-center">📈 Visualisasi Ketimpangan</h3>
+                    <div class="flex justify-center mb-6">
+                        <button onclick="showInequalityChart()" class="bg-red-500 hover:bg-red-600 text-white px-6 py-3 rounded-lg transition-all duration-300">
+                            📊 Tampilkan Grafik
+                        </button>
+                    </div>
+                    <div id="inequality-chart" class="h-64 bg-gray-100 rounded-lg flex items-center justify-center">
+                        <p class="text-gray-500">Klik tombol untuk melihat visualisasi ketimpangan</p>
+                    </div>
+                </div>
+
+                <div class="bg-white p-8 rounded-xl shadow-lg mb-8">
+                    <h3 class="text-2xl font-semibold mb-6 text-red-600">🔧 Upaya Mengatasi Ketimpangan</h3>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <h4 class="text-lg font-semibold mb-4 text-blue-600">Kebijakan Pemerintah</h4>
+                            <ul class="space-y-2 text-gray-700">
+                                <li>• Program bantuan sosial</li>
+                                <li>• Subsidi pendidikan</li>
+                                <li>• Pemberdayaan ekonomi rakyat</li>
+                                <li>• Pemerataan pembangunan</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="text-lg font-semibold mb-4 text-green-600">Peran Masyarakat</h4>
+                            <ul class="space-y-2 text-gray-700">
+                                <li>• Gotong royong</li>
+                                <li>• Koperasi dan UMKM</li>
+                                <li>• Pendidikan karakter</li>
+                                <li>• Solidaritas sosial</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center">
+                    <button onclick="goToSection('kearifan-lokal')" class="bg-gradient-to-r from-red-500 to-pink-600 text-white px-8 py-3 rounded-full font-semibold hover:from-red-600 hover:to-pink-700 transition-all duration-300">
+                        Lanjut ke Kearifan Lokal →
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section id="kearifan-lokal" class="min-h-screen bg-gradient-to-br from-yellow-50 to-orange-100 p-8 hidden">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-12">
+                    <div class="text-6xl mb-4 floating">🏛️</div>
+                    <h2 class="text-4xl font-bold text-gray-800 mb-4">Kearifan Lokal</h2>
+                    <p class="text-xl text-gray-600">Pelestarian nilai-nilai budaya tradisional</p>
+                </div>
+
+                <div class="bg-white p-8 rounded-xl shadow-lg mb-8">
+                    <h3 class="text-2xl font-semibold mb-6 text-yellow-600">🌟 Pengertian Kearifan Lokal</h3>
+                    <p class="text-gray-700 leading-relaxed mb-6">
+                        Kearifan lokal adalah pandangan hidup dan ilmu pengetahuan serta berbagai strategi kehidupan 
+                        yang berwujud aktivitas yang dilakukan oleh masyarakat lokal dalam menjawab berbagai masalah 
+                        dalam pemenuhan kebutuhan mereka.
+                    </p>
+                    
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <div class="text-center p-6 bg-yellow-50 rounded-lg">
+                            <div class="text-4xl mb-3">🎭</div>
+                            <h4 class="font-semibold mb-2">Budaya</h4>
+                            <p class="text-sm text-gray-600">Tradisi, adat istiadat, dan ritual</p>
+                        </div>
+                        <div class="text-center p-6 bg-yellow-50 rounded-lg">
+                            <div class="text-4xl mb-3">🌱</div>
+                            <h4 class="font-semibold mb-2">Lingkungan</h4>
+                            <p class="text-sm text-gray-600">Pengelolaan sumber daya alam</p>
+                        </div>
+                        <div class="text-center p-6 bg-yellow-50 rounded-lg">
+                            <div class="text-4xl mb-3">🤝</div>
+                            <h4 class="font-semibold mb-2">Sosial</h4>
+                            <p class="text-sm text-gray-600">Sistem nilai dan norma</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-8 rounded-xl shadow-lg mb-8">
+                    <h3 class="text-2xl font-semibold mb-6 text-center">🇮🇩 Contoh Kearifan Lokal Indonesia</h3>
+                    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <div class="border-2 border-yellow-200 p-4 rounded-lg hover:border-yellow-400 transition-all duration-300">
+                            <h4 class="font-semibold text-yellow-700 mb-2">Subak (Bali)</h4>
+                            <p class="text-sm text-gray-600">Sistem irigasi tradisional yang mengatur pembagian air untuk pertanian</p>
+                        </div>
+                        <div class="border-2 border-yellow-200 p-4 rounded-lg hover:border-yellow-400 transition-all duration-300">
+                            <h4 class="font-semibold text-yellow-700 mb-2">Sasi (Maluku)</h4>
+                            <p class="text-sm text-gray-600">Aturan adat untuk menjaga kelestarian sumber daya laut</p>
+                        </div>
+                        <div class="border-2 border-yellow-200 p-4 rounded-lg hover:border-yellow-400 transition-all duration-300">
+                            <h4 class="font-semibold text-yellow-700 mb-2">Gotong Royong</h4>
+                            <p class="text-sm text-gray-600">Kerja sama dalam menyelesaikan pekerjaan bersama</p>
+                        </div>
+                        <div class="border-2 border-yellow-200 p-4 rounded-lg hover:border-yellow-400 transition-all duration-300">
+                            <h4 class="font-semibold text-yellow-700 mb-2">Hutan Adat</h4>
+                            <p class="text-sm text-gray-600">Pengelolaan hutan berdasarkan aturan adat</p>
+                        </div>
+                        <div class="border-2 border-yellow-200 p-4 rounded-lg hover:border-yellow-400 transition-all duration-300">
+                            <h4 class="font-semibold text-yellow-700 mb-2">Pranata Mangsa</h4>
+                            <p class="text-sm text-gray-600">Sistem penanggalan Jawa untuk pertanian</p>
+                        </div>
+                        <div class="border-2 border-yellow-200 p-4 rounded-lg hover:border-yellow-400 transition-all duration-300">
+                            <h4 class="font-semibold text-yellow-700 mb-2">Dalihan Na Tolu</h4>
+                            <p class="text-sm text-gray-600">Sistem kekerabatan Batak</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center">
+                    <button onclick="goToSection('quiz')" class="bg-gradient-to-r from-yellow-500 to-orange-600 text-white px-8 py-3 rounded-full font-semibold hover:from-yellow-600 hover:to-orange-700 transition-all duration-300">
+                        Lanjut ke Latihan Soal 🧠
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section id="quiz" class="min-h-screen bg-gradient-to-br from-purple-50 to-indigo-100 p-8 hidden">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-12">
+                    <div class="text-6xl mb-4 floating">🧠</div>
+                    <h2 class="text-4xl font-bold text-gray-800 mb-4">Latihan Soal</h2>
+                    <p class="text-xl text-gray-600">Uji pemahaman Anda tentang materi sosiologi</p>
+                </div>
+
+                <div id="quiz-container" class="bg-white p-8 rounded-xl shadow-lg">
+                    <div class="mb-6">
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-sm font-semibold text-gray-600">Soal <span id="current-question">1</span> dari <span id="total-questions">10</span></span>
+                            <span class="text-sm font-semibold text-purple-600">Skor: <span id="score">0</span></span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2">
+                            <div id="progress-bar" class="bg-purple-600 h-2 rounded-full transition-all duration-300" style="width: 10%"></div>
+                        </div>
+                    </div>
+
+                    <div id="question-container">
+                        <h3 id="question-text" class="text-xl font-semibold mb-6 text-gray-800"></h3>
+                        <div id="options-container" class="space-y-3"></div>
+                    </div>
+
+                    <div class="mt-8 text-center">
+                        <button id="next-btn" onclick="checkAnswerAndGoNext()" class="bg-purple-600 hover:bg-purple-700 text-white px-6 py-3 rounded-lg font-semibold transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                            Soal Berikutnya
+                        </button>
+                    </div>
+                </div>
+
+                <div id="quiz-result" class="bg-white p-8 rounded-xl shadow-lg hidden">
+                    <div class="text-center">
+                        <div class="text-6xl mb-4">🎉</div>
+                        <h3 class="text-3xl font-bold mb-4 text-gray-800">Quiz Selesai!</h3>
+                        <p class="text-xl mb-6">Skor Anda: <span id="final-score" class="font-bold text-purple-600"></span>/100</p>
+                        <div id="performance-message" class="text-lg mb-8"></div>
+                        <button onclick="restartQuiz()" class="bg-purple-600 hover:bg-purple-700 text-white px-8 py-3 rounded-full font-semibold transition-all duration-300">
+                            Ulangi Quiz
+                        </button>
+                        <button onclick="goToSection('toc')" class="bg-gray-500 hover:bg-gray-600 text-white px-8 py-3 rounded-full font-semibold transition-all duration-300 ml-4">
+                            Kembali ke Daftar Isi
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Global variables
+        let currentSection = 'cover';
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let selectedAnswer = null;
+        let answered = false;
+
+        // Quiz questions
+        const quizQuestions = [
+            {
+                question: "Apa yang dimaksud dengan perubahan sosial?",
+                options: [
+                    "Perubahan cuaca dan iklim",
+                    "Transformasi dalam struktur dan fungsi sistem sosial masyarakat",
+                    "Perubahan teknologi saja",
+                    "Perubahan ekonomi global"
+                ],
+                correct: 1
+            },
+            {
+                question: "Faktor internal penyebab perubahan sosial adalah...",
+                options: [
+                    "Bencana alam",
+                    "Pengaruh budaya asing",
+                    "Pertumbuhan penduduk",
+                    "Perang dunia"
+                ],
+                correct: 2
+            },
+            {
+                question: "Globalisasi memiliki dampak positif berupa...",
+                options: [
+                    "Hilangnya budaya lokal",
+                    "Kemudahan akses informasi",
+                    "Westernisasi",
+                    "Konsumerisme"
+                ],
+                correct: 1
+            },
+            {
+                question: "Bentuk ketimpangan sosial yang berkaitan dengan akses pendidikan disebut...",
+                options: [
+                    "Ketimpangan ekonomi",
+                    "Ketimpangan kesehatan",
+                    "Ketimpangan pendidikan",
+                    "Ketimpangan sosial"
+                ],
+                correct: 2
+            },
+            {
+                question: "Subak adalah contoh kearifan lokal dari daerah...",
+                options: [
+                    "Jawa",
+                    "Sumatera",
+                    "Bali",
+                    "Kalimantan"
+                ],
+                correct: 2
+            },
+            {
+                question: "Ciri-ciri perubahan sosial yang benar adalah...",
+                options: [
+                    "Hanya terjadi sekali",
+                    "Tidak memiliki pola",
+                    "Terjadi secara terus-menerus",
+                    "Hanya terjadi di kota"
+                ],
+                correct: 2
+            },
+            {
+                question: "Dampak negatif globalisasi adalah...",
+                options: [
+                    "Kemajuan teknologi",
+                    "Pertukaran budaya",
+                    "Hilangnya budaya lokal",
+                    "Peningkatan ekonomi"
+                ],
+                correct: 2
+            },
+            {
+                question: "Gotong royong merupakan contoh kearifan lokal dalam bidang...",
+                options: [
+                    "Ekonomi",
+                    "Sosial",
+                    "Politik",
+                    "Teknologi"
+                ],
+                correct: 1
+            },
+            {
+                question: "Upaya mengatasi ketimpangan sosial dapat dilakukan melalui...",
+                options: [
+                    "Individualisasi",
+                    "Program bantuan sosial",
+                    "Diskriminasi",
+                    "Isolasi sosial"
+                ],
+                correct: 1
+            },
+            {
+                question: "Kearifan lokal berfungsi untuk...",
+                options: [
+                    "Merusak lingkungan",
+                    "Menciptakan konflik",
+                    "Melestarikan nilai-nilai budaya",
+                    "Menghambat pembangunan"
+                ],
+                correct: 2
+            }
+        ];
+
+        // Navigation functions
+        function nextPage() {
+            document.getElementById('cover').classList.add('hidden');
+            document.getElementById('toc').classList.remove('hidden');
+            document.getElementById('toc').classList.add('flip-animation');
+            currentSection = 'toc';
+        }
+
+        function goToSection(sectionId) {
+            const sections = ['cover', 'toc', 'perubahan-sosial', 'globalisasi', 'ketimpangan', 'kearifan-lokal', 'quiz'];
+            sections.forEach(section => {
+                document.getElementById(section).classList.add('hidden');
+            });
+            
+            document.getElementById(sectionId).classList.remove('hidden');
+            document.getElementById(sectionId).classList.add('flip-animation');
+            currentSection = sectionId;
+
+            if (sectionId === 'quiz') {
+                initializeQuiz();
+            }
+        }
+
+        // Animation functions
+        function startSocialChangeAnimation() {
+            const container = document.getElementById('social-change-animation');
+            container.innerHTML = `
+                <div class="flex items-center justify-center space-x-8">
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-blue-200 rounded-full flex items-center justify-center text-2xl mb-2 animate-pulse">🏘️</div>
+                        <p class="text-sm">Masyarakat Tradisional</p>
+                    </div>
+                    <div class="text-4xl animate-bounce">→</div>
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-green-200 rounded-full flex items-center justify-center text-2xl mb-2 animate-pulse">🏙️</div>
+                        <p class="text-sm">Masyarakat Modern</p>
+                    </div>
+                </div>
+                <p class="text-center mt-4 text-gray-600">Proses perubahan dari masyarakat tradisional ke modern</p>
+            `;
+        }
+
+        function showInequalityChart() {
+            const container = document.getElementById('inequality-chart');
+            container.innerHTML = `
+                <div class="w-full">
+                    <div class="flex items-end justify-center space-x-4 h-48">
+                        <div class="bg-red-500 w-16 h-32 flex items-end justify-center text-white font-bold rounded-t">20%</div>
+                        <div class="bg-orange-500 w-16 h-24 flex items-end justify-center text-white font-bold rounded-t">15%</div>
+                        <div class="bg-yellow-500 w-16 h-16 flex items-end justify-center text-white font-bold rounded-t">10%</div>
+                        <div class="bg-green-500 w-16 h-48 flex items-end justify-center text-white font-bold rounded-t">55%</div>
+                    </div>
+                    <div class="flex justify-center space-x-4 mt-4 text-sm">
+                        <span>Sangat Miskin</span>
+                        <span>Miskin</span>
+                        <span>Menengah</span>
+                        <span>Kaya</span>
+                    </div>
+                    <p class="text-center mt-4 text-gray-600">Distribusi Kekayaan dalam Masyarakat</p>
+                </div>
+            `;
+        }
+
+        // Quiz functions
+        function initializeQuiz() {
+            currentQuestionIndex = 0;
+            score = 0;
+            answered = false;
+            document.getElementById('quiz-container').classList.remove('hidden');
+            document.getElementById('quiz-result').classList.add('hidden');
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            if (currentQuestionIndex >= quizQuestions.length) {
+                showQuizResult();
+                return;
+            }
+
+            const question = quizQuestions[currentQuestionIndex];
+            document.getElementById('current-question').textContent = currentQuestionIndex + 1;
+            document.getElementById('total-questions').textContent = quizQuestions.length;
+            document.getElementById('question-text').textContent = question.question;
+            document.getElementById('score').textContent = score;
+            
+            const progress = ((currentQuestionIndex + 1) / quizQuestions.length) * 100;
+            document.getElementById('progress-bar').style.width = progress + '%';
+
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+            
+            question.options.forEach((option, index) => {
+                const optionDiv = document.createElement('div');
+                optionDiv.className = 'quiz-option p-4 bg-gray-50 rounded-lg cursor-pointer hover:bg-gray-100 transition-all duration-300';
+                optionDiv.innerHTML = `
+                    <div class="flex items-center space-x-3">
+                        <div class="w-6 h-6 border-2 border-gray-300 rounded-full flex items-center justify-center">
+                            <div class="w-3 h-3 bg-purple-600 rounded-full hidden option-dot"></div>
+                        </div>
+                        <span>${option}</span>
+                    </div>
+                `;
+                
+                optionDiv.onclick = () => selectAnswer(index, optionDiv);
+                optionsContainer.appendChild(optionDiv);
+            });
+
+            document.getElementById('next-btn').disabled = true;
+            selectedAnswer = null;
+            answered = false;
+        }
+
+        function selectAnswer(index, element) {
+            if (answered) return;
+
+            document.querySelectorAll('.quiz-option').forEach(option => {
+                option.classList.remove('bg-purple-100', 'border-purple-300');
+                option.querySelector('.option-dot').classList.add('hidden');
+            });
+
+            element.classList.add('bg-purple-100', 'border-purple-300');
+            element.querySelector('.option-dot').classList.remove('hidden');
+            
+            selectedAnswer = index;
+            document.getElementById('next-btn').disabled = false;
+        }
+
+        function checkAnswerAndGoNext() {
+            if (selectedAnswer === null || answered) return;
+            answered = true;
+
+            const question = quizQuestions[currentQuestionIndex];
+            const options = document.querySelectorAll('.quiz-option');
+            
+            options.forEach((option, index) => {
+                option.onclick = null; // Disable further clicks
+                if (index === question.correct) {
+                    option.classList.add('correct-answer');
+                } else if (index === selectedAnswer && index !== question.correct) {
+                    option.classList.add('wrong-answer');
+                }
+            });
+
+            if (selectedAnswer === question.correct) {
+                score += 10;
+                document.getElementById('score').textContent = score;
+            }
+
+            document.getElementById('next-btn').textContent = "Soal Berikutnya";
+            if (currentQuestionIndex === quizQuestions.length - 1) {
+                document.getElementById('next-btn').textContent = "Selesai";
+            }
+            
+            setTimeout(() => {
+                currentQuestionIndex++;
+                loadQuestion();
+            }, 1500);
+        }
+
+        function showQuizResult() {
+            document.getElementById('quiz-container').classList.add('hidden');
+            document.getElementById('quiz-result').classList.remove('hidden');
+            document.getElementById('final-score').textContent = score;
+            
+            const messageElement = document.getElementById('performance-message');
+            if (score >= 80) {
+                messageElement.innerHTML = '<span class="text-green-600">🌟 Excellent! Anda sangat memahami materi sosiologi!</span>';
+            } else if (score >= 60) {
+                messageElement.innerHTML = '<span class="text-blue-600">👍 Good! Pemahaman Anda cukup baik!</span>';
+            } else {
+                messageElement.innerHTML = '<span class="text-orange-600">📚 Keep Learning! Mari pelajari materi lagi!</span>';
+            }
+        }
+
+        function restartQuiz() {
+            initializeQuiz();
+        }
+
+        // Export functions (Dummy implementation)
+        function exportToPDF() {
+            alert('Fitur ini masih dalam tahap pengembangan. Materi pembelajaran akan diunduh sebagai PDF.');
+        }
+
+        function exportToPPT() {
+            alert('Fitur ini masih dalam tahap pengembangan. Materi pembelajaran akan diunduh sebagai file PowerPoint.');
+        }
+
+        function exportToDOC() {
+            alert('Fitur ini masih dalam tahap pengembangan. Materi pembelajaran akan diunduh sebagai file Word.');
+        }
+
+        // Initialize animations on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            const animatedElements = document.querySelectorAll('.slide-up');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.animationDelay = Math.random() * 0.5 + 's';
+                        entry.target.classList.add('slide-up');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            animatedElements.forEach(el => observer.observe(el));
+        });
+    </script>
+</body>
+</html>
